@@ -102,7 +102,7 @@ Each free active component contains a tie from a valid pair, hence at least two 
 
 ## Sharp examples
 
-On two wires choose $`C`$ sending $`Z_1,Z_2`$ to $`XX,YY`$. For example apply a Hadamard on wire 1, a CNOT from 1 to 2, then $`e^{-i\pi X/4}`$ on each wire. The two marked sites have identical sets $`\{1,2\}`$. The product of the axes equals $`-Z_1Z_2`$, so the only early bit is $`s_1\oplus s_2`$. The joint quarter-turn is $`\exp[-i\pi(XX+YY)/4]`$ up to phase. It exchanges $`01`$ and $`10`$ with the phase $`-i`$, commuting with the full two-wire $`T`$ layer.
+On two wires choose $`C`$ sending $`Z_1,Z_2`$ to $`XX,YY`$. For example apply a Hadamard on wire 1, a CNOT from 1 to 2, then $`e^{-i\pi X/4}`$ on each wire. The two marked sites have identical sets $`\{1,2\}`$. The product of the axes equals $`-Z_{1}Z_{2}`$, so the only early bit is $`s_1\oplus s_2`$. The joint quarter-turn is $`\exp[-i\pi(XX+YY)/4]`$ up to phase. It exchanges $`01`$ and $`10`$ with the phase $`-i`$, commuting with the full two-wire $`T`$ layer.
 
 For a full layer take independent copies of the pair on $`2\lfloor m/2\rfloor`$ wires. If $`m`$ is odd, apply a Hadamard to one further active wire. Its singleton group pins the last bit. Leave inactive wires untouched. This attains $`\lceil m/2\rceil`$. Hadamards on all active wires instead attain $`m`$.
 
@@ -119,3 +119,20 @@ If $`B\lt m`$, some pair of marked sites must satisfy $`C^\dagger Z_j Z_k C\sim 
 ```
 
 This is a necessary-event bound. A particular pair must also satisfy the support test and survive the other groups' pins. Uniform Clifford sampling therefore predicts rare savings at large width. Structured circuits can attain the opposite extreme. The [verification guide](../verification/README.md) explains the finite checks.
+
+## Emit the late Clifford with its signs
+
+The binary equations specify which branches can share an early operation. Implementing the late correction also requires signed Pauli axes. Let $`t_i=s_i-r_i`$ as an **integer** and set
+
+```math
+A=C S^{s-r} C^\dagger
+\ \sim\ \prod_i \exp(-i\pi t_i P_i/4).
+```
+
+For each marked $`j`$ propagate $`Z_j`$ through these commuting turns. If $`t_i\ne0`$ and the current Pauli anticommutes with $`P_i`$, multiply it on the left by $`-i t_i P_i`$. Otherwise keep it. Record the set $`N`$ of output sites where the resulting signed permutation has a minus sign. The criterion gives
+
+```math
+D A D^\dagger\ \sim\ \left(\prod_{j\in N} S_j\right)A .
+```
+
+To undo this byproduct, apply $`S^\dagger`$ on $`N`$ first, then apply the inverse turns $`\exp(+i\pi t_i P_i/4)`$. The latter commute and are Clifford gates even when the axes have large support. This is the ordered prescription returned by [the implementation](../feedforward.py). Physical synthesis of a many-wire Pauli rotation is a separate cost.
