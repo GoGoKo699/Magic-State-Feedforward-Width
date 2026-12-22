@@ -126,7 +126,7 @@ Uses M03, M05, M18 · Gottesman §§3.5, 6.1.5
 
 ### M20 · Why do equal sets single out pairs?
 
-Moving $`Z_j`$ to $`Z_k`$ requires the product $`Z_jZ_k`$ up to sign. Because that product commutes with all the propagated generators, the two sites have the same input set. A third marked site with that set would receive the same product and fail the [single-site test](../science/compiler.md).
+Moving $`Z_j`$ to $`Z_k`$ requires the product $`Z_{j}Z_{k}`$ up to sign. Because that product commutes with all the propagated generators, the two sites have the same input set. A third marked site with that set would receive the same product and fail the [single-site test](../science/compiler.md).
 
 Uses M16–M19 · Gottesman §§3.2, 6.1
 
