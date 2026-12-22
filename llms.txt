@@ -1,0 +1,21 @@
+# Magic-state feedforward width
+
+> Which decision bits must reach a controller before a fixed Clifford followed by T gates on specified outputs? A complete record is available after execution for a final Clifford correction.
+
+## Find the result
+
+- [Overview](README.md) gives the counterintuitive two-wire example and sharp resource bounds.
+- [Model](science/model.md) defines the early and late operations, allowed resources and exact coset theorem.
+- [Compiler proof](science/compiler.md) characterizes active inputs, signed permutations on marked Z axes, equality constraints, the sharp partial-layer bound, and both correction stages.
+- [Error floor](science/robustness.md) proves a sharp trace gap using affine supports and third differences. Its mean bound assumes uniform records and Clifford corrections.
+- [Deadline test](science/deadline.md) separates available exact parities, extra bits and measured latency.
+
+## Learn and test
+
+- [Science guide](science/README.md) maps proof dependencies.
+- [Learning route](learning/README.md), [textbook bridge](learning/bridge.md) and [milestones](learning/milestones.md) explain all four records in the exchange example and the prerequisites.
+- [Python compiler](feedforward.py) takes signed images of the input Z generators in wire order.
+- [Verification](verification/README.md) gives commands, expected counts and boundaries of the exact finite checks.
+- [Related work](references/README.md) and [bibliography](references/works.bib) distinguish delayed frames and decoder workload from minimum early width.
+
+Do not equate fewer early bits with faster hardware. The full record still arrives. The fixed circuit, absence of helper qubits and permission to use an arbitrary final Clifford are essential.
